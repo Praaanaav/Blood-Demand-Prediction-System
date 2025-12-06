@@ -256,7 +256,7 @@ def predict_future_demand(model_data, historical_df, days=14):
         temp_df = create_features(temp_df)
         
         last_row = temp_df.iloc[-1]
-        X_pred = last_row[feature_cols].values.reshape(1, -1)
+        X_pred = pd.DataFrame([last_row[feature_cols].values], columns=feature_cols)
         
         predicted_demand = max(10, round(model.predict(X_pred)[0]))
         
